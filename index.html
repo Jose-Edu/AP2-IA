@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulação Autônoma de Carros</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">Carros Autônomos</div>
+      <div class="panel">
+        <label for="trackSelect">Pista</label>
+        <select id="trackSelect"></select>
+      </div>
+      <div class="panel">
+        <button id="startButton" class="primary">Start</button>
+        <button id="pauseButton">Pausar</button>
+      </div>
+      <div class="panel">
+        <button id="saveButton">Salvar melhor cérebro</button>
+        <button id="exportButton">Exportar JSON</button>
+        <button id="loadButton">Importar JSON</button>
+        <input id="brainFile" type="file" accept="application/json" hidden />
+      </div>
+      <div class="stats">
+        <h2>Estatísticas</h2>
+        <div><strong>Pista:</strong> <span id="currentTrackName">-</span></div>
+        <div><strong>Geração:</strong> <span id="generation">0</span></div>
+        <div><strong>Carros vivos:</strong> <span id="aliveCars">0</span></div>
+        <div><strong>Melhor fitness:</strong> <span id="bestFitness">0</span></div>
+        <div><strong>Checkpoints:</strong> <span id="checkpointProgress">0 / 0</span></div>
+        <div><strong>Melhor carro:</strong> <span id="bestCarStatus">-</span></div>
+      </div>
+      <div class="footer">
+        <p>Use o botão Start após selecionar a pista e o cérebro.</p>
+      </div>
+    </aside>
+    <main class="preview">
+      <canvas id="simCanvas" width="1200" height="700"></canvas>
+    </main>
+  </div>
+  <script type="module" src="main.js?v=2"></script>
+</body>
+</html>
