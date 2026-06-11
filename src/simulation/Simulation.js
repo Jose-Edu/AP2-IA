@@ -18,7 +18,7 @@ export default class Simulation {
     this.running = false;
     this.lastTime = 0;
     this.currentTicks = 0;
-    this.maxTicks = 1000;
+    this.maxTicks = 800;
     this.ga = new GeneticAlgorithm(this.populationSize, 2, 0.07);
     this.createPopulation();
   }
@@ -45,6 +45,12 @@ export default class Simulation {
     this.running = true;
     this.lastTime = performance.now();
     requestAnimationFrame(this.loop.bind(this));
+  }
+
+  stop() {
+    this.running = false;
+    this.currentTicks = 0;
+    this.cars.forEach(car => car.alive = false);
   }
 
   pause() {
